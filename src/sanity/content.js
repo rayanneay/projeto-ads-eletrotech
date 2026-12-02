@@ -61,7 +61,7 @@ export async function getCompanyValues() {
 export async function getPromotions() {
     if (!client) return []
 
-    return client.fetch(`*[
+    return client.withConfig({ useCdn: false }).fetch(`*[
         _type == "promotion" &&
         active == true &&
         (!defined(startDate) || startDate <= now()) &&

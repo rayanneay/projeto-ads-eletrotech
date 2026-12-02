@@ -37,16 +37,7 @@ const slidesPadrao = [ // Slides do carrossel do banner
     }   
 ]
 
-const slides = [
-    ...slidesPadrao,
-    ...promotions.map(promotion => ({
-        img: promotion.imageUrl,
-        title: promotion.title,
-        subtitle: promotion.description,
-        btn_text: promotion.buttonText,
-        link: promotion.buttonUrl
-    }))
-]
+const slides = slidesPadrao
 
 const cards = [ // Cards da seção de serviços e produtos
     {
@@ -137,7 +128,6 @@ const icon_contato = [ // Ícones da seção de contato
 
     </section>
 
-
     <section class="inicio-oxilifefish">
 
         <img class="oxilifefish-icon" src="/images/oxilifefish-logo.png" alt="OxilifeFish" />
@@ -146,6 +136,26 @@ const icon_contato = [ // Ícones da seção de contato
         <a href="/oxilifefish" class="btn btn-outline">Conheça</a>
 
     </section>
+
+    <% if (promotions.length) { %>
+        <section class="inicio-promocoes" aria-labelledby="promocoes-title">
+            <h2 class="promocoes-title" id="promocoes-title">Promoções</h2>
+            <div class="promocoes-card-box">
+                <% promotions.forEach(promotion => { %>
+                    <article class="promocao-card">
+                        <div class="promocao-card-media">
+                            <img class="promocao-card-img" src="<%= promotion.imageUrl %>" alt="<%= promotion.title %>" loading="lazy">
+                        </div>
+                        <div class="promocao-card-content">
+                            <h3 class="promocao-card-title"><%= promotion.title %></h3>
+                            <p class="promocao-card-text"><%= promotion.description %></p>
+                            <a class="promocao-card-button" href="<%= promotion.buttonUrl %>"><%= promotion.buttonText %></a>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        </section>
+    <% } %>
 
 
     <section class="inicio-produtos">

@@ -105,8 +105,12 @@ const diferenciais = [
             <div class="sp-principais-list">
                 <% servicosPrincipais.forEach((servico, index) => { %>
                     <div class="sp-card-principal <%= index % 2 === 1 ? 'reverse' : '' %>">
-                        <div class="sp-card-img-placeholder">
-                            <i class="fa-solid fa-wrench"></i>
+                        <div class="sp-card-image-container">
+                            <% if (servico.imagem) { %>
+                                <img class="sp-card-image" src="<%= servico.imagem %>" alt="<%= servico.titulo %>" loading="lazy">
+                            <% } else { %>
+                                <i class="fa-solid fa-wrench"></i>
+                            <% } %>
                         </div>
                         <div class="sp-card-content">
                             <h3 class="sp-card-title"><%= servico.titulo %></h3>

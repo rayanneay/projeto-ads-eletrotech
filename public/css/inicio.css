@@ -112,6 +112,96 @@
     right: 12px;
 }
 
+/* ================= PROMOÇÕES ================= */
+.inicio-promocoes {
+    background: var(--creme);
+    padding: 56px var(--espaco-lateral);
+}
+
+.promocoes-title {
+    margin-bottom: 36px;
+    color: var(--azul-royal);
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.promocoes-card-box {
+    display: flex;
+    flex-direction: column;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 24px;
+}
+
+.promocao-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    overflow: hidden;
+    border-left: 5px solid var(--laranja);
+    border-radius: 12px;
+    background: var(--branco);
+    box-shadow: 0 4px 14px rgba(0, 19, 54, 0.15);
+}
+
+.promocao-card-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 24px;
+    background: #f1f3f5;
+}
+
+.promocao-card-img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.promocao-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+    padding: 32px;
+}
+
+.promocao-card-title {
+    margin: 0;
+    color: var(--azul-royal);
+    font-size: 1.35rem;
+}
+
+.promocao-card-text {
+    flex: 1;
+    color: var(--azul-escuro);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.promocao-card-button {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 20px;
+    border-radius: 6px;
+    background: var(--laranja);
+    color: var(--branco);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.promocao-card-button:hover {
+    background: var(--laranja-escuro);
+}
+
 /* ================= OXILIFEFISH ================= */
 .inicio-oxilifefish {
     background: linear-gradient(90deg, var(--azul-escuro), var(--azul-royal));
@@ -344,6 +434,23 @@
 
     .banner-subtitle {
         font-size: 1.6rem;
+    }
+
+    .promocao-card {
+        grid-template-columns: 1fr;
+    }
+
+    .promocao-card-media {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .promocao-card-img {
+        max-height: 280px;
+    }
+
+    .promocao-card-content {
+        padding: 24px;
     }
 
     .produtos-card-box {

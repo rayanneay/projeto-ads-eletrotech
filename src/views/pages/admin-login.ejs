@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Entrar | Painel administrativo</title>
+    <link rel="icon" href="/images/eletrotech-icon.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <main class="admin-page">
+        <a class="admin-back" href="/">← Voltar ao site</a>
+        <section class="admin-panel admin-login" aria-labelledby="login-title">
+            <img class="admin-logo" src="/images/logo.png" alt="Eletrotech Marechal">
+            <p class="admin-eyebrow">Área do cliente</p>
+            <h1 id="login-title">Entrar no painel</h1>
+            <p class="admin-intro">Use o usuário e a senha recebidos da Eletrotech para gerenciar o conteúdo do site.</p>
+
+            <% if (!configurado) { %>
+                <p class="admin-notice" role="status">
+                    O acesso ainda não foi configurado. Defina <code>ADMIN_USER</code> e <code>ADMIN_PASSWORD</code> no arquivo <code>.env</code>.
+                </p>
+            <% } %>
+
+            <% if (erro) { %>
+                <p class="admin-erro" role="alert"><%= erro %></p>
+            <% } %>
+
+            <form class="admin-form" method="post" action="/admin/entrar">
+                <label for="usuario">Usuário</label>
+                <input id="usuario" name="usuario" type="text" autocomplete="username" required>
+
+                <label for="senha">Senha</label>
+                <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+
+                <button class="admin-open-studio" type="submit">Entrar</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

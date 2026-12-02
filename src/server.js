@@ -14,6 +14,7 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "../public")));
 app.use(express.json())
+app.use(express.urlencoded({ extended: false }))
 
 // Disponibiliza o caminho atual para todas as views (usado no menu do header)
 app.use((req, res, next) => {

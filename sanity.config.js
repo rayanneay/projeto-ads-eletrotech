@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
+import { prioritizeDeleteAction } from './sanity/document-actions.js'
 import { schemaTypes } from './sanity/schemas/index.js'
 
 const projectId = process.env.SANITY_PROJECT_ID
@@ -14,6 +15,9 @@ export default defineConfig({
     title: 'Eletrotech Marechal',
     projectId,
     dataset: process.env.SANITY_DATASET || 'production',
+    document: {
+        actions: prioritizeDeleteAction
+    },
     plugins: [
         structureTool({
             structure: (S) => S.list()

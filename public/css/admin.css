@@ -129,6 +129,68 @@ body {
     text-align: center;
 }
 
+.admin-login {
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-form label {
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+.admin-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dfe6ef;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.admin-form input:focus-visible {
+    outline: 3px solid var(--azul-royal);
+    outline-offset: 2px;
+}
+
+.admin-form .admin-open-studio {
+    margin-top: 18px;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.admin-erro {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: #fdecec;
+    border-left: 4px solid #b42318;
+    border-radius: 6px;
+    color: #7a1a14;
+}
+
+.admin-sair {
+    display: block;
+    margin: 18px auto 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--azul-royal);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
 @media (max-width: 600px) {
     .admin-panel {
         margin-top: 28px;

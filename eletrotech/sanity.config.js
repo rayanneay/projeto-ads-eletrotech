@@ -1,6 +1,7 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {prioritizeDeleteAction} from '../sanity/document-actions.js'
 import {schemaTypes} from './schemaTypes/index.js'
 
 export default defineConfig({
@@ -9,6 +10,9 @@ export default defineConfig({
 
   projectId: 'qf991f2o',
   dataset: 'production',
+  document: {
+    actions: prioritizeDeleteAction,
+  },
 
   plugins: [
     structureTool({
