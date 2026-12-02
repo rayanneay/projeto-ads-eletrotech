@@ -10,6 +10,30 @@ import {
 
 const router = Router()
 
+function obterStudioUrl() {
+    const valor = process.env.SANITY_STUDIO_URL?.trim()
+
+    if (!valor) {
+        return 'http://localhost:3333'
+    }
+
+    // Se a variável vier sem protocolo, acrescenta https://.
+    const url = /^https?:\/\//i.test(valor) ? valor : `https://${valor}`
+
+    try {
+        const endereco = new URL(url)
+
+        // Aceita somente endereços HTTP ou HTTPS.
+        if (!['http:', 'https:'].includes(endereco.protocol)) {
+            return 'http://localhost:3333'
+        }
+
+        return endereco.toString()
+    } catch {
+        return 'http://localhost:3333'
+    }
+}
+
 router.get('/', (req, res) => {
     if (!autenticado(req)) {
         return res.render('pages/admin-login.ejs', {
@@ -20,7 +44,7 @@ router.get('/', (req, res) => {
 
     res.render('pages/admin.ejs', {
         sanityConfigured,
-        studioUrl: process.env.SANITY_STUDIO_URL || 'http://localhost:3333'
+        studioUrl: obterStudioUrl()
     })
 })
 
