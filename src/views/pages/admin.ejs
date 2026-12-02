@@ -48,11 +48,15 @@
                 </article>
             </div>
 
-            <a class="admin-open-studio" href="<%= studioUrl %>" target="_blank" rel="noopener noreferrer">
-                Abrir Sanity Studio
+            <a class="admin-open-studio" href="<%= studioUrl %>/structure/product" target="_blank" rel="noopener noreferrer">
+                Abrir gerenciamento de produtos
                 <span aria-hidden="true">↗</span>
             </a>
-            <p class="admin-auth-note">Na primeira vez, o Sanity pede o login da conta que recebeu permissão para editar o conteúdo.</p>
+
+            <p class="admin-auth-note">
+                Na primeira vez, o Sanity pede o login da conta que recebeu permissão para editar o conteúdo.
+            </p>
+
             <form method="post" action="/admin/sair">
                 <button class="admin-sair" type="submit">Sair</button>
             </form>
